@@ -211,11 +211,11 @@
             margin-top: 6px;
         }
 
-        .logo-subtitle { 
-            color: #4a5568; 
-            font-size: 13px; 
-            font-weight: 600; 
-            margin-top: 2px; 
+        .logo-subtitle {
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         .footer-update-info {
@@ -262,13 +262,13 @@
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center; }
         .modal-overlay.active { display: flex; }
         .modal-content { background: white; padding: 20px; border-radius: 12px; max-width: 400px; width: 90%; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; position: relative; }
-        
+
         .admin-card { display: none; background: #edf2f7; border: 2px dashed #cbd5e0; border-radius: 10px; padding: 12px; margin-bottom: 12px; position: relative; z-index: 9999; }
         .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
         .admin-section-title { font-size: 12px; font-weight: bold; color: #4a5568; text-transform: uppercase; }
-        
+
         .admin-action-icons { display: flex; gap: 6px; flex-wrap: wrap; }
-        
+
         .btn-icon-bg {
             background: white;
             border: 1px solid #cbd5e0;
@@ -294,7 +294,7 @@
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
         .form-control { padding: 6px 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 13px; width: 100%; background: white; }
         .form-control:disabled { background-color: #e2e8f0; color: #718096; cursor: not-allowed; }
-        
+
         .btn-group { display: flex; gap: 8px; }
         .btn-add { background-color: #3182ce; color: white; padding: 6px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; flex: 1; font-size: 12px; }
         .btn-cancel { background-color: #a0aec0; color: white; padding: 6px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; display: none; font-size: 12px; }
@@ -349,13 +349,13 @@
             flex-wrap: wrap;
             gap: 10px;
         }
-        
+
         .table-title { font-size: 15px; font-weight: bold; color: #2b6cb0; }
 
         .filter-container { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
         .filter-group { display: flex; gap: 5px; align-items: center; }
         .filter-label { font-size: 12px; font-weight: 700; color: #4a5568; text-transform: uppercase; margin-right: 4px; }
-        
+
         .btn-filter {
             padding: 5px 10px;
             border: 1px solid #cbd5e0;
@@ -403,36 +403,36 @@
         .btn-print:hover { background-color: #2d3748; }
 
         .table-card { background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border-color); overflow-x: auto; backdrop-filter: blur(2px); }
-        
+
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        
-        th { 
-            padding: 6px 8px; 
-            background-color: #edf2f7; 
-            color: #1a202c; 
-            font-weight: 800; 
-            text-align: center; 
-            text-transform: uppercase; 
+
+        th {
+            padding: 6px 8px;
+            background-color: #edf2f7;
+            color: #1a202c;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
             letter-spacing: 0.5px;
             border-bottom: 2px solid var(--border-color);
             white-space: nowrap;
         }
-        
-        td { 
-            padding: 6px 8px; 
+
+        td {
+            padding: 6px 8px;
             border-bottom: 1px solid var(--border-color);
             vertical-align: middle;
         }
-        
+
         tr:nth-child(even) { background-color: rgba(248, 250, 252, 0.6); }
-        
-        .col-no { 
-            text-align: center; 
+
+        .col-no {
+            text-align: center;
             width: 35px;
             padding-left: 4px;
             padding-right: 4px;
         }
-        
+
         th.col-nama, td.col-nama {
             width: auto;
             white-space: normal;
@@ -443,7 +443,7 @@
         .col-jumlah { text-align: right; }
         .col-tanggal { text-align: center; }
         .col-aksi { text-align: center; }
-        
+
         .badge { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: inline-block; }
         .badge-in { background-color: #e8f5e9; color: #2e7d32; }
         .badge-out { background-color: #ffebee; color: #c62828; }
@@ -482,7 +482,7 @@
             th, td { border: 1px solid #ccc !important; }
         }
 
-        @media (max-width: 600px) { 
+        @media (max-width: 600px) {
             .summary-grid { grid-template-columns: 1fr; }
             .table-header-options { flex-direction: column; align-items: flex-start; }
             .text-kembang, .text-bersatu { font-size: 32px; }
@@ -582,7 +582,7 @@
                     <button onclick="changeBackground()" class="btn-bg">Ganti BG</button>
                     <button onclick="resetBackground()" class="btn-cancel" style="display:block; background-color:#e53e3e;">Reset</button>
                 </div>
-                
+
                 <div style="display: flex; align-items: center; gap: 10px; background: white; padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e0;">
                     <span style="font-size: 12px; font-weight: bold; color: #4a5568;">💡 Kecerahan BG:</span>
                     <input type="range" id="bg-opacity-slider" min="0.05" max="0.8" step="0.05" value="0.15" style="flex:1; cursor:pointer;" oninput="adjustBgOpacity(this.value)">
@@ -620,7 +620,7 @@
                     <option value="2027" id="opt-target-2027" selected>Acara 2027</option>
                     <option value="makam">Listrik Makam</option>
                 </select>
-                
+
                 <!-- INPUT TANGGAL KETIK MANUAL + AUTO FORMAT SLASH / + PEMILIH KALENDER -->
                 <div id="input-date-wrapper" style="display: flex; gap: 4px; align-items: center; position: relative;">
                     <input type="text" id="input-date" class="form-control" placeholder="Tgl (DD/MM/YYYY)" style="flex: 1;" maxlength="10">
@@ -648,9 +648,9 @@
         <button class="tab-btn" id="tab-btn-makam" onclick="switchMainTab('makam')">Listrik Makam</button>
     </div>
 
-    <!-- PILIHAN TAHUN UTAMA (DEFAULT ACARA 2027) -->
+    <!-- PILIHAN TAHUN UTAMA -->
     <div class="main-year-selector" id="main-year-selector-container">
-        <span class="main-year-label">Laporan Tahun:</span>
+        <span class="main-year-label">Pilih Tahun Laporan:</span>
         <button class="btn-filter" id="filter-dangdut-2026" onclick="setYearFilter('dangdut', '2026')">2026</button>
         <button class="btn-filter active-year" id="filter-dangdut-2027" onclick="setYearFilter('dangdut', '2027')">Acara 2027</button>
     </div>
@@ -665,7 +665,7 @@
 
         <div class="table-header-options">
             <div class="table-title" id="dangdut-table-title">📋 Data Transaksi Dangdut Halal Bihalal Acara 2027</div>
-            
+
             <div class="filter-container">
                 <div class="filter-group">
                     <span class="filter-label">Jenis:</span>
@@ -755,15 +755,21 @@
     window.safeGetStorage = function(key, fallback) { try { var val = localStorage.getItem(key); return val ? JSON.parse(val) : fallback; } catch (e) { return fallback; } };
     window.safeSetStorage = function(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
 
-    window.ADMIN_USERNAME = window.safeGetStorage('kembang_user', "Rawetjoy"); 
-    window.ADMIN_PASSWORD = window.safeGetStorage('kembang_pass', "kembang"); 
-    
+    window.ADMIN_USERNAME = window.safeGetStorage('kembang_user', "Rawetjoy");
+    window.ADMIN_PASSWORD = window.safeGetStorage('kembang_pass', "kembang");
+
     window.isAdminLoggedIn = false;
     window.tableUnlocked = { dangdut: false, makam: false };
     window.isMaintenanceMode = window.safeGetStorage('kembang_maintenance', false);
 
     window.defaultBg = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000";
     window.defaultDownloadUrl = "https://files.catbox.moe/1gh82i.apk";
+
+    // Data paten tahun 2026 sesuai rekap resmi (tidak bisa diubah/dihapus)
+    window.PATENT_2026_DANGDUT = [
+        { id: 1, date: "2026-01-01", desc: "Keseluruhan Dana Masuk", type: "Pemasukan", amount: 45427000, patent2026: true },
+        { id: 2, date: "2026-01-02", desc: "Keseluruhan Dana Keluar", type: "Pengeluaran", amount: 27182000, patent2026: true }
+    ];
 
     window.activeFilter = {
         dangdutType: 'Pemasukan',
@@ -773,8 +779,7 @@
 
     window.initialStore = {
         dangdut: [
-            { id: 1, date: "2026-01-01", desc: "Keseluruhan Dana Masuk", type: "Pemasukan", amount: 45427000 },
-            { id: 2, date: "2026-01-02", desc: "Keseluruhan Dana Keluar", type: "Pengeluaran", amount: 27182000 },
+            ...window.PATENT_2026_DANGDUT,
             { id: 3, date: "2027-04-02", desc: "Kas Pemuda 2027", type: "Pemasukan", amount: 3000000 },
             { id: 4, date: "2027-04-05", desc: "DP Artis & Dekorasi 2027", type: "Pengeluaran", amount: 1500000 }
         ],
@@ -785,7 +790,32 @@
         lastUpdate: "-"
     };
 
-    window.store = window.safeGetStorage('kembang_store', window.initialStore);
+    function isPatent2026Item(category, item) {
+        if (category !== 'dangdut' || !item) return false;
+        if (item.patent2026 === true) return true;
+        if (item.id === 1 || item.id === 2) return true;
+        return Boolean(item.date && String(item.date).startsWith("2026"));
+    }
+
+    function enforcePatent2026Data(storeObj) {
+        var safeStore = storeObj && typeof storeObj === 'object' ? storeObj : {};
+        var existingDangdut = Array.isArray(safeStore.dangdut) ? safeStore.dangdut : [];
+        var non2026Dangdut = existingDangdut.filter(function(item) {
+            return !isPatent2026Item('dangdut', item);
+        });
+
+        var patentClones = window.PATENT_2026_DANGDUT.map(function(p) {
+            return Object.assign({}, p);
+        });
+
+        safeStore.dangdut = patentClones.concat(non2026Dangdut);
+        safeStore.makam = Array.isArray(safeStore.makam) ? safeStore.makam : [];
+        if (!safeStore.lastUpdate) safeStore.lastUpdate = "-";
+        return safeStore;
+    }
+
+    window.store = enforcePatent2026Data(window.safeGetStorage('kembang_store', window.initialStore));
+    window.safeSetStorage('kembang_store', window.store);
 
     function applyMaintenanceUI() {
         var overlay = document.getElementById('maintenance-overlay');
@@ -846,7 +876,7 @@
             var currentVal = document.getElementById('input-date').value;
             var isoVal = convertToISODate(currentVal);
             if (isoVal) datePicker.value = isoVal;
-            
+
             if (datePicker.showPicker) {
                 datePicker.showPicker();
             } else {
@@ -891,14 +921,15 @@
                 type: "Metadata",
                 amount: 0
             };
-            
+
             if (!window.store.makam) window.store.makam = [];
             window.store.makam = window.store.makam.filter(i => i.id !== 999999999 && i.type !== "Metadata");
             window.store.makam.push(metaPayload);
-            
+
             syncToGoogleSheet('add', metaPayload);
         }
 
+        window.store = enforcePatent2026Data(window.store);
         window.safeSetStorage('kembang_store', window.store);
     }
 
@@ -930,9 +961,9 @@
         const inputDate = document.getElementById('input-date');
         if (inputDate) {
             inputDate.addEventListener('input', function (e) {
-                let v = this.value.replace(/\D/g, ''); 
-                if (v.length > 8) v = v.substring(0, 8); 
-                
+                let v = this.value.replace(/\D/g, '');
+                if (v.length > 8) v = v.substring(0, 8);
+
                 let formatted = '';
                 if (v.length > 0) {
                     formatted = v.substring(0, 2);
@@ -964,16 +995,16 @@
             .then(res => res.json())
             .then(data => {
                 if (data && (Array.isArray(data.dangdut) || Array.isArray(data.makam))) {
-                    
+
                     let allData = [...(data.dangdut || []), ...(data.makam || [])];
                     let metaRecords = allData.filter(i => i.id === 999999999 || i.type === "Metadata");
                     let maintRecords = allData.filter(i => i.id === 999999998 || i.type === "Maintenance");
                     let metaDate = "-";
-                    
+
                     if (metaRecords.length > 0) {
                         metaDate = metaRecords[metaRecords.length - 1].date;
                     } else if (window.store.lastUpdate) {
-                        metaDate = window.store.lastUpdate; 
+                        metaDate = window.store.lastUpdate;
                     }
 
                     if (maintRecords.length > 0) {
@@ -982,11 +1013,14 @@
                         window.safeSetStorage('kembang_maintenance', window.isMaintenanceMode);
                     }
 
-                    if (data.dangdut && data.dangdut.length > 0) {
-                        window.store = data;
+                    if (Array.isArray(data.dangdut) || Array.isArray(data.makam)) {
+                        window.store = {
+                            dangdut: Array.isArray(data.dangdut) ? data.dangdut : (window.store.dangdut || []),
+                            makam: Array.isArray(data.makam) ? data.makam : (window.store.makam || []),
+                            lastUpdate: metaDate
+                        };
                     }
-                    window.store.lastUpdate = metaDate;
-                    
+
                     if (window.store.dangdut) {
                         window.store.dangdut = window.store.dangdut.filter(i => i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance");
                     }
@@ -994,18 +1028,21 @@
                         window.store.makam = window.store.makam.filter(i => i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance");
                     }
 
+                    window.store = enforcePatent2026Data(window.store);
                     window.safeSetStorage('kembang_store', window.store);
-                    
+
                     if (window.store.lastUpdate && window.store.lastUpdate !== "-") {
                         document.getElementById('footer-date-text').innerText = window.store.lastUpdate;
                     }
-                    
+
                     applyMaintenanceUI();
                     renderAll();
                 }
             })
             .catch(err => {
                 console.error("Gagal mengambil data, menggunakan data lokal:", err);
+                window.store = enforcePatent2026Data(window.store);
+                renderAll();
             });
     }
 
@@ -1028,7 +1065,7 @@
         loadBackground();
         loadDownloadFileUrl();
         applyMaintenanceUI();
-        renderAll(); 
+        renderAll();
 
         fetchDataFromSheet();
 
@@ -1038,7 +1075,7 @@
                 downloadBtn.style.display = 'none';
             } else {
                 downloadBtn.style.display = window.isMaintenanceMode ? 'none' : 'flex';
-                
+
                 downloadBtn.addEventListener('click', function(e) {
                     let downloadUrl = window.safeGetStorage('kembang_download_url', window.defaultDownloadUrl);
                     if (downloadUrl && downloadUrl !== "#") {
@@ -1101,55 +1138,53 @@
         render(category);
     }
 
-    function toggleAdminMode() { 
-        if (!window.isAdminLoggedIn) { 
-            document.getElementById('login-modal').classList.add('active'); 
-        } else { 
+    function toggleAdminMode() {
+        if (!window.isAdminLoggedIn) {
+            document.getElementById('login-modal').classList.add('active');
+        } else {
             var descVal = document.getElementById('input-desc').value.trim();
             var amountValStr = document.getElementById('input-amount').value.replace(/\./g, '');
             var amountVal = parseInt(amountValStr) || 0;
-            
+
             if (descVal && amountVal) { saveTransaction(); }
 
             updateFooterDate();
 
             alert("💾 Data berhasil dikunci, disimpan & Tanggal Update diperbarui!");
-            window.isAdminLoggedIn = false; 
+            window.isAdminLoggedIn = false;
             window.tableUnlocked.dangdut = false;
             window.tableUnlocked.makam = false;
 
-            document.getElementById('admin-panel').style.display = 'none'; 
+            document.getElementById('admin-panel').style.display = 'none';
             document.getElementById('admin-lock-btn').innerText = '🔒';
             document.getElementById('admin-lock-btn').title = "Login";
 
             resetForm();
             applyMaintenanceUI();
-            renderAll(); 
-        } 
+            renderAll();
+        }
     }
-    
-    function submitLogin() { 
-        if(document.getElementById('admin-user-input').value === window.ADMIN_USERNAME && document.getElementById('admin-pass-input').value === window.ADMIN_PASSWORD) { 
-            window.isAdminLoggedIn = true; 
-            
-            window.tableUnlocked.dangdut = false; 
-            window.tableUnlocked.makam = false; 
 
-            document.getElementById('admin-panel').style.display = 'block'; 
+    function submitLogin() {
+        if(document.getElementById('admin-user-input').value === window.ADMIN_USERNAME && document.getElementById('admin-pass-input').value === window.ADMIN_PASSWORD) {
+            window.isAdminLoggedIn = true;
+
+            window.tableUnlocked.dangdut = false;
+            window.tableUnlocked.makam = false;
+
+            document.getElementById('admin-panel').style.display = 'block';
             showTransactionForm();
 
-            document.getElementById('login-modal').classList.remove('active'); 
+            document.getElementById('login-modal').classList.remove('active');
             document.getElementById('admin-lock-btn').innerText = '💾';
             document.getElementById('admin-lock-btn').title = "Simpan & Kunci";
-            
+
             document.getElementById('input-new-user').value = window.ADMIN_USERNAME;
             document.getElementById('input-new-pass').value = window.ADMIN_PASSWORD;
 
-            setYearFilter('dangdut', '2027');
-
             loadAppUrlSettingsUI();
             applyMaintenanceUI();
-            renderAll(); 
+            renderAll();
         } else {
             alert("Username atau Password salah!");
         }
@@ -1250,7 +1285,7 @@
         var savedBg = window.safeGetStorage('kembang_bg', window.defaultBg);
         document.getElementById('bg-overlay').style.backgroundImage = `url('${savedBg}')`;
         document.getElementById('input-bg-url').value = savedBg;
-        
+
         var savedOpacity = window.safeGetStorage('kembang_bg_opacity', "0.15");
         document.getElementById('bg-overlay').style.opacity = savedOpacity;
         document.getElementById('bg-opacity-slider').value = savedOpacity;
@@ -1277,7 +1312,7 @@
         if (!window.isAdminLoggedIn) return;
         window.safeSetStorage('kembang_bg', window.defaultBg);
         window.safeSetStorage('kembang_bg_opacity', "0.15");
-        
+
         document.getElementById('bg-overlay').style.backgroundImage = `url('${window.defaultBg}')`;
         document.getElementById('bg-overlay').style.opacity = "0.15";
         document.getElementById('input-bg-url').value = window.defaultBg;
@@ -1291,7 +1326,7 @@
         if (!dateStr || dateStr.trim() === "" || dateStr === "-") return "";
         dateStr = dateStr.trim();
         if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
-        
+
         if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateStr)) {
             var p = dateStr.split('/');
             return `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
@@ -1315,7 +1350,7 @@
 
     function saveTransaction() {
         var editId = document.getElementById('edit-id').value;
-        var targetOption = document.getElementById('input-year-target').value; 
+        var targetOption = document.getElementById('input-year-target').value;
 
         var cat = (targetOption === 'makam') ? 'makam' : 'dangdut';
 
@@ -1326,15 +1361,20 @@
             dateVal = convertToISODate(dateInputEl.value.trim());
         } else {
             if (cat === 'makam') {
-                dateVal = ""; 
+                dateVal = "";
             } else {
-                dateVal = "2027-01-01"; 
+                dateVal = "2027-01-01";
             }
+        }
+
+        if (cat === 'dangdut' && dateVal.startsWith("2026")) {
+            alert("Data tahun 2026 bersifat PATEN dan tidak dapat diubah!");
+            return;
         }
 
         var descVal = document.getElementById('input-desc').value;
         var typeVal = document.getElementById('input-type').value;
-        
+
         var rawAmountStr = document.getElementById('input-amount').value.replace(/\./g, '');
         var amountVal = parseInt(rawAmountStr) || 0;
 
@@ -1349,15 +1389,22 @@
 
         if (editId) {
             var numericEditId = parseInt(editId);
-            
+            var existingDangdutItem = (window.store.dangdut || []).find(function(i) { return i.id === numericEditId; });
+            if (existingDangdutItem && isPatent2026Item('dangdut', existingDangdutItem)) {
+                alert("Data tahun 2026 bersifat PATEN dan tidak dapat diubah!");
+                return;
+            }
+
             window.store.dangdut = window.store.dangdut.filter(item => item.id !== numericEditId);
             window.store.makam = window.store.makam.filter(item => item.id !== numericEditId);
 
             window.store[cat].push(transactionPayload);
+            window.store = enforcePatent2026Data(window.store);
             window.safeSetStorage('kembang_store', window.store);
             syncToGoogleSheet('edit', transactionPayload);
         } else {
             window.store[cat].push(transactionPayload);
+            window.store = enforcePatent2026Data(window.store);
             window.safeSetStorage('kembang_store', window.store);
             syncToGoogleSheet('add', transactionPayload);
         }
@@ -1381,11 +1428,11 @@
 
     function editItem(category, id) {
         if (!window.isAdminLoggedIn) return;
-        
+
         var item = window.store[category].find(i => i.id === id);
         if (!item) return;
 
-        if (category === 'dangdut' && item.date && item.date.startsWith("2026")) {
+        if (isPatent2026Item(category, item)) {
             alert("Data tahun 2026 bersifat PATEN dan tidak dapat diubah!");
             return;
         }
@@ -1393,7 +1440,7 @@
         showTransactionForm();
 
         document.getElementById('edit-id').value = item.id;
-        
+
         var targetSelect = document.getElementById('input-year-target');
         if (category === 'makam') {
             targetSelect.value = 'makam';
@@ -1419,7 +1466,7 @@
         document.getElementById('edit-id').value = "";
         var dateInputEl = document.getElementById('input-date');
         if (dateInputEl) {
-            dateInputEl.value = ""; 
+            dateInputEl.value = "";
         }
         document.getElementById('input-desc').value = "";
         document.getElementById('input-amount').value = "";
@@ -1432,13 +1479,14 @@
         if (!window.isAdminLoggedIn) return;
 
         var item = window.store[category].find(i => i.id === id);
-        if (category === 'dangdut' && item && item.date && item.date.startsWith("2026")) {
+        if (isPatent2026Item(category, item)) {
             alert("Data tahun 2026 bersifat PATEN dan tidak dapat dihapus!");
             return;
         }
 
         if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
             window.store[category] = window.store[category].filter(item => item.id !== id);
+            window.store = enforcePatent2026Data(window.store);
             window.safeSetStorage('kembang_store', window.store);
             renderAll();
             syncToGoogleSheet('delete', { id: id, category: category });
@@ -1465,9 +1513,10 @@
         updateFooterVisibility();
     }
 
-    function renderAll() { 
-        render('dangdut'); 
-        render('makam'); 
+    function renderAll() {
+        window.store = enforcePatent2026Data(window.store);
+        render('dangdut');
+        render('makam');
         updateFooterVisibility();
     }
 
@@ -1480,14 +1529,7 @@
 
         var btn2026 = document.getElementById('filter-dangdut-2026');
         if (btn2026) {
-            if (window.isAdminLoggedIn) {
-                btn2026.style.display = 'none';
-                if (window.activeFilter['dangdutYear'] === '2026') {
-                    window.activeFilter['dangdutYear'] = '2027';
-                }
-            } else {
-                btn2026.style.display = 'inline-block';
-            }
+            btn2026.style.display = 'inline-block';
         }
 
         var selectedType = window.activeFilter[key + 'Type'];
@@ -1541,7 +1583,7 @@
                 var tdActionHtml = "";
 
                 if (window.isAdminLoggedIn) {
-                    if (key === 'dangdut' && item.date && item.date.startsWith("2026")) {
+                    if (isPatent2026Item(key, item)) {
                         tdActionHtml = `<td class="col-aksi"><span style="color:#a0aec0; font-size:11px;">🔒 PATEN</span></td>`;
                     } else if (window.tableUnlocked[key]) {
                         tdActionHtml = `<td class="col-aksi">
