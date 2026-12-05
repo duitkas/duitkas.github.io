@@ -1146,9 +1146,11 @@
             var amountValStr = document.getElementById('input-amount').value.replace(/\./g, '');
             var amountVal = parseInt(amountValStr) || 0;
 
-            if (descVal && amountVal) { saveTransaction(); }
-
-            updateFooterDate();
+            if (descVal && amountVal) {
+                saveTransaction();
+            } else {
+                updateFooterDate();
+            }
 
             alert("💾 Data berhasil dikunci, disimpan & Tanggal Update diperbarui!");
             window.isAdminLoggedIn = false;
@@ -1369,7 +1371,7 @@
 
         if (cat === 'dangdut' && dateVal.startsWith("2026")) {
             alert("Data tahun 2026 bersifat PATEN dan tidak dapat diubah!");
-            return;
+            return false;
         }
 
         var descVal = document.getElementById('input-desc').value;
@@ -1392,22 +1394,21 @@
             var existingDangdutItem = (window.store.dangdut || []).find(function(i) { return i.id === numericEditId; });
             if (existingDangdutItem && isPatent2026Item('dangdut', existingDangdutItem)) {
                 alert("Data tahun 2026 bersifat PATEN dan tidak dapat diubah!");
-                return;
+                return false;
             }
 
             window.store.dangdut = window.store.dangdut.filter(item => item.id !== numericEditId);
             window.store.makam = window.store.makam.filter(item => item.id !== numericEditId);
 
             window.store[cat].push(transactionPayload);
-            window.store = enforcePatent2026Data(window.store);
-            window.safeSetStorage('kembang_store', window.store);
             syncToGoogleSheet('edit', transactionPayload);
         } else {
             window.store[cat].push(transactionPayload);
-            window.store = enforcePatent2026Data(window.store);
-            window.safeSetStorage('kembang_store', window.store);
             syncToGoogleSheet('add', transactionPayload);
         }
+
+        updateFooterDate();
+        return true;
     }
 
     function handleFormSubmit(e) {
@@ -1421,9 +1422,10 @@
             return;
         }
 
-        saveTransaction();
-        resetForm();
-        renderAll();
+        if (saveTransaction()) {
+            resetForm();
+            renderAll();
+        }
     }
 
     function editItem(category, id) {
@@ -1486,10 +1488,9 @@
 
         if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
             window.store[category] = window.store[category].filter(item => item.id !== id);
-            window.store = enforcePatent2026Data(window.store);
-            window.safeSetStorage('kembang_store', window.store);
-            renderAll();
             syncToGoogleSheet('delete', { id: id, category: category });
+            updateFooterDate();
+            renderAll();
         }
     }
 
