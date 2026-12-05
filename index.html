@@ -817,6 +817,36 @@
     window.store = enforcePatent2026Data(window.safeGetStorage('kembang_store', window.initialStore));
     window.safeSetStorage('kembang_store', window.store);
 
+    // Antrean sinkronisasi berurutan ke Google Apps Script
+    window._syncChain = Promise.resolve();
+
+    function syncToGoogleSheet(actionType, payload) {
+        if (!APPS_SCRIPT_URL) return Promise.resolve();
+        var bodyStr = JSON.stringify({
+            action: actionType,
+            data: payload,
+            lastUpdate: window.store.lastUpdate || "-"
+        });
+
+        window._syncChain = window._syncChain
+            .then(function() {
+                return fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: bodyStr
+                });
+            })
+            .then(function() {
+                return new Promise(function(resolve) { setTimeout(resolve, 180); });
+            })
+            .catch(function(err) {
+                console.error("Sync Error:", err);
+            });
+
+        return window._syncChain;
+    }
+
     function applyMaintenanceUI() {
         var overlay = document.getElementById('maintenance-overlay');
         var btn = document.getElementById('btn-toggle-maintenance');
@@ -891,28 +921,30 @@
         }
     }
 
-    function updateFooterDate(dateString) {
-        var footerDateEl = document.getElementById('footer-date-text');
-        if (!footerDateEl) return;
-
-        let formattedDate = "";
+    function formatIndonesianLongDate(dateString) {
         if (dateString) {
-            let d = new Date(dateString);
+            var d = new Date(dateString);
             if (!isNaN(d.getTime())) {
-                let options = { day: 'numeric', month: 'long', year: 'numeric' };
-                formattedDate = d.toLocaleDateString('id-ID', options);
-            } else {
-                formattedDate = dateString;
+                return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             }
-        } else {
-            let options = { day: 'numeric', month: 'long', year: 'numeric' };
-            formattedDate = new Date().toLocaleDateString('id-ID', options);
+            return String(dateString);
         }
+        return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
 
-        footerDateEl.innerText = formattedDate;
+    function applyFooterDateText(dateText) {
+        var footerDateEl = document.getElementById('footer-date-text');
+        if (footerDateEl) {
+            footerDateEl.innerText = dateText || "-";
+        }
+    }
+
+    function updateFooterDate(dateString, shouldSync) {
+        var formattedDate = formatIndonesianLongDate(dateString);
         window.store.lastUpdate = formattedDate;
+        applyFooterDateText(formattedDate);
 
-        if (window.isAdminLoggedIn) {
+        if (shouldSync !== false && window.isAdminLoggedIn) {
             var metaPayload = {
                 id: 999999999,
                 category: 'makam',
@@ -923,7 +955,9 @@
             };
 
             if (!window.store.makam) window.store.makam = [];
-            window.store.makam = window.store.makam.filter(i => i.id !== 999999999 && i.type !== "Metadata");
+            window.store.makam = window.store.makam.filter(function(i) {
+                return i.id !== 999999999 && i.type !== "Metadata";
+            });
             window.store.makam.push(metaPayload);
 
             syncToGoogleSheet('add', metaPayload);
@@ -936,11 +970,11 @@
     document.addEventListener("DOMContentLoaded", function() {
         applyMaintenanceUI();
 
-        let savedDate = window.store.lastUpdate;
+        var savedDate = window.store.lastUpdate;
         if (savedDate && savedDate !== "-") {
-            document.getElementById('footer-date-text').innerText = savedDate;
+            applyFooterDateText(savedDate);
         } else {
-            document.getElementById('footer-date-text').innerText = "-";
+            applyFooterDateText("-");
         }
 
         // Format Otomatis Rupiah
@@ -979,69 +1013,63 @@
         }
     });
 
-    function syncToGoogleSheet(actionType, payload) {
-        if (!APPS_SCRIPT_URL) return;
-        fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: actionType, data: payload })
-        }).catch(err => console.error("Sync Error:", err));
-    }
-
     function fetchDataFromSheet() {
         if (!APPS_SCRIPT_URL) return Promise.resolve();
-        return fetch(APPS_SCRIPT_URL + "?action=get&_=" + Date.now())
-            .then(res => res.json())
-            .then(data => {
+        return fetch(APPS_SCRIPT_URL + "?action=get&_=" + Date.now(), { cache: "no-store" })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
                 if (data && (Array.isArray(data.dangdut) || Array.isArray(data.makam))) {
+                    var allData = [].concat(data.dangdut || [], data.makam || []);
+                    var metaRecords = allData.filter(function(i) {
+                        return i.id === 999999999 || i.type === "Metadata" || i.desc === "SYSTEM_LAST_UPDATE";
+                    });
+                    var maintRecords = allData.filter(function(i) {
+                        return i.id === 999999998 || i.type === "Maintenance" || i.desc === "SYSTEM_MAINTENANCE";
+                    });
 
-                    let allData = [...(data.dangdut || []), ...(data.makam || [])];
-                    let metaRecords = allData.filter(i => i.id === 999999999 || i.type === "Metadata");
-                    let maintRecords = allData.filter(i => i.id === 999999998 || i.type === "Maintenance");
-                    let metaDate = "-";
-
-                    if (metaRecords.length > 0) {
-                        metaDate = metaRecords[metaRecords.length - 1].date;
-                    } else if (window.store.lastUpdate) {
-                        metaDate = window.store.lastUpdate;
+                    var resolvedDate = "-";
+                    if (data.lastUpdate && String(data.lastUpdate).trim() !== "" && String(data.lastUpdate).trim() !== "-") {
+                        resolvedDate = formatIndonesianLongDate(data.lastUpdate);
+                    } else if (data.metadata && data.metadata.lastUpdate) {
+                        resolvedDate = formatIndonesianLongDate(data.metadata.lastUpdate);
+                    } else if (metaRecords.length > 0) {
+                        var lastMeta = metaRecords[metaRecords.length - 1];
+                        resolvedDate = formatIndonesianLongDate(lastMeta.date);
+                    } else if (window.store.lastUpdate && window.store.lastUpdate !== "-") {
+                        resolvedDate = window.store.lastUpdate;
                     }
 
                     if (maintRecords.length > 0) {
-                        let lastMaint = maintRecords[maintRecords.length - 1];
+                        var lastMaint = maintRecords[maintRecords.length - 1];
                         window.isMaintenanceMode = (String(lastMaint.date).toUpperCase() === "ON" || Number(lastMaint.amount) === 1);
                         window.safeSetStorage('kembang_maintenance', window.isMaintenanceMode);
                     }
 
-                    if (Array.isArray(data.dangdut) || Array.isArray(data.makam)) {
-                        window.store = {
-                            dangdut: Array.isArray(data.dangdut) ? data.dangdut : (window.store.dangdut || []),
-                            makam: Array.isArray(data.makam) ? data.makam : (window.store.makam || []),
-                            lastUpdate: metaDate
-                        };
-                    }
+                    window.store = {
+                        dangdut: Array.isArray(data.dangdut) ? data.dangdut : (window.store.dangdut || []),
+                        makam: Array.isArray(data.makam) ? data.makam : (window.store.makam || []),
+                        lastUpdate: resolvedDate
+                    };
 
-                    if (window.store.dangdut) {
-                        window.store.dangdut = window.store.dangdut.filter(i => i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance");
-                    }
-                    if (window.store.makam) {
-                        window.store.makam = window.store.makam.filter(i => i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance");
-                    }
+                    window.store.dangdut = window.store.dangdut.filter(function(i) {
+                        return i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance" && i.desc !== "SYSTEM_LAST_UPDATE" && i.desc !== "SYSTEM_MAINTENANCE";
+                    });
+                    window.store.makam = window.store.makam.filter(function(i) {
+                        return i.id !== 999999999 && i.id !== 999999998 && i.type !== "Metadata" && i.type !== "Maintenance" && i.desc !== "SYSTEM_LAST_UPDATE" && i.desc !== "SYSTEM_MAINTENANCE";
+                    });
 
                     window.store = enforcePatent2026Data(window.store);
                     window.safeSetStorage('kembang_store', window.store);
-
-                    if (window.store.lastUpdate && window.store.lastUpdate !== "-") {
-                        document.getElementById('footer-date-text').innerText = window.store.lastUpdate;
-                    }
+                    applyFooterDateText(window.store.lastUpdate);
 
                     applyMaintenanceUI();
                     renderAll();
                 }
             })
-            .catch(err => {
+            .catch(function(err) {
                 console.error("Gagal mengambil data, menggunakan data lokal:", err);
                 window.store = enforcePatent2026Data(window.store);
+                applyFooterDateText(window.store.lastUpdate);
                 renderAll();
             });
     }
@@ -1149,7 +1177,7 @@
             if (descVal && amountVal) {
                 saveTransaction();
             } else {
-                updateFooterDate();
+                updateFooterDate(null, true);
             }
 
             alert("💾 Data berhasil dikunci, disimpan & Tanggal Update diperbarui!");
@@ -1389,6 +1417,8 @@
             amount: amountVal
         };
 
+        var actionType = editId ? 'edit' : 'add';
+
         if (editId) {
             var numericEditId = parseInt(editId);
             var existingDangdutItem = (window.store.dangdut || []).find(function(i) { return i.id === numericEditId; });
@@ -1399,15 +1429,18 @@
 
             window.store.dangdut = window.store.dangdut.filter(item => item.id !== numericEditId);
             window.store.makam = window.store.makam.filter(item => item.id !== numericEditId);
-
             window.store[cat].push(transactionPayload);
-            syncToGoogleSheet('edit', transactionPayload);
         } else {
             window.store[cat].push(transactionPayload);
-            syncToGoogleSheet('add', transactionPayload);
         }
 
-        updateFooterDate();
+        window.store.lastUpdate = formatIndonesianLongDate();
+        applyFooterDateText(window.store.lastUpdate);
+        window.store = enforcePatent2026Data(window.store);
+        window.safeSetStorage('kembang_store', window.store);
+
+        syncToGoogleSheet(actionType, transactionPayload);
+        updateFooterDate(null, true);
         return true;
     }
 
@@ -1488,8 +1521,13 @@
 
         if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
             window.store[category] = window.store[category].filter(item => item.id !== id);
+            window.store.lastUpdate = formatIndonesianLongDate();
+            applyFooterDateText(window.store.lastUpdate);
+            window.store = enforcePatent2026Data(window.store);
+            window.safeSetStorage('kembang_store', window.store);
+
             syncToGoogleSheet('delete', { id: id, category: category });
-            updateFooterDate();
+            updateFooterDate(null, true);
             renderAll();
         }
     }
@@ -1516,6 +1554,7 @@
 
     function renderAll() {
         window.store = enforcePatent2026Data(window.store);
+        applyFooterDateText(window.store.lastUpdate);
         render('dangdut');
         render('makam');
         updateFooterVisibility();
